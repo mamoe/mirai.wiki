@@ -1,5 +1,3 @@
-## Development Guide - Kotlin
-
 平台通用开发帮助(不含协议层).
 
 您需要有一定 Kotlin 基础才能读懂以下内容.  
