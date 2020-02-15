@@ -150,5 +150,7 @@ interface Member : QQ, Contact {
 ### 事件
 
 事件监听: [Subscribers](mirai-core/src/commonMain/kotlin/net.mamoe.mirai/event/Subscribers.kt)<!-- @IGNORE PREVIOUS: link -->
+
 消息监听 DSL: [MessageSubscribers](mirai-core/src/commonMain/kotlin/net.mamoe.mirai/event/MessageSubscribers.kt)<!-- @IGNORE PREVIOUS: link -->
+
 查看可用事件列表: [BotEvents](mirai-core/src/commonMain/kotlin/net.mamoe.mirai/event/events/BotEvents.kt)<!-- @IGNORE PREVIOUS: link -->
