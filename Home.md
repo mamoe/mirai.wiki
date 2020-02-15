@@ -1,5 +1,152 @@
+# Mirai
 欢迎来到 Mirai wiki!
 
 Mirai 目前为快速流转（Moving fast）状态, 增量版本之间可能不具有兼容性，任何功能都可能在没有警告的情况下添加、删除或者更改。
 
 Mirai 源码完全开放, 您可以参考 Mirai 的协议实现来开发其他框架, 但需注明来源并遵守开源协议要求.
+
+## 模块结构总览
+
+![ModuleStrcture](.github/ModuleStrcture.png)
+
+## 模块描述
+
+### mirai-core
+
+Kotlin 多平台, 协议通用的 API 核心.  
+只含有最基础的 `interface` 和 `abstract class`. 接口和抽象类的实现均由 *协议模块* 完成(见下文).  
+**插件都应参考此模块**
+
+#### mirai-core-qqandroid
+Android QQ 客户端协议的实现. 版本 8.2.0 (2020 年).  
+正在持续开发中, 已支持功能列表: [Project](https://github.com/mamoe/mirai/projects/3)
+
+#### mirai-core-timpc
+PC TIM 客户端协议的实现. 登录协议版本 1.0.3 (2016 年), 功能协议版本 2.3.2 (2020 年).  
+**不再更新**
+
+### mirai-api-http
+
+HTTP API 框架. 让所有语言都能使用 Mirai.  
+[README](https://github.com/mamoe/mirai/tree/master/mirai-api-http)
+
+### mirai-japt
+
+Java 调用辅助模块. 解决 Kotlin 挂起, 内联, 扩展函数在 Java 难以调用的问题.
+
+### mirai-console
+
+控制台插件框架. 加载 Kotlin/Java 插件, 并可选加载 `mirai-api-http` 模块以支持更多语言的插件.
+
+## 核心架构
+
+快速了解核心架构.
+
+### Logger
+Mirai 维护多平台的日志系统.  
+JVM 控制台端实现为 `println`, Android 端实现为 `android.util.Log`.  
+日志系统可被覆盖.
+[查看详细说明(源码)](https://github.com/mamoe/mirai/tree/master/mirai-core/src/commonMain/kotlin/net.mamoe.mirai/utils/MiraiLogger.kt)
+
+### 机器人对象
+
+Bot 是 Mirai 的入口点, 启动 Mirai 总是从构造 Bot 开始.  
+一个 Bot 实例即为一个机器人.
+
+简要组成:
+
+```kotlin
+abstract class Bot : CoroutineScope {
+  abstract val uin: Long
+  abstract val logger: MiraiLogger
+
+  abstract val qqs: ContactList<QQ>
+  abstract fun getFriend(id: Long): QQ
+
+  abstract val groups: ContactList<Group>
+  abstract fun getGroup(id: Long): Group
+
+  abstract suspend fun login()
+
+  abstract suspend fun addFriend(id: Long, ...): ...
+}
+```
+
+### 联系人结构
+
+![Contact Structure](.github/Contact%20Structure.png)
+
+#### Contact
+Contact (联系人) 为所有可发送消息的对象的基类. 其子类包含 `QQ`, `Group`, `Member`.
+
+```kotlin
+interface Contact : CoroutineScope {
+    @WeakRefProperty
+    val bot: Bot
+
+    val id: Long
+    
+    suspend fun sendMessage(message: MessageChain)
+    suspend fun sendMessage(message: ...)
+    
+    suspend fun uploadImage(image: ExternalImage): Image
+}
+```
+#### QQ
+
+```kotlin
+interface QQ : Contact, CoroutineScope {
+    override val id: Long
+
+    val nick: String
+}
+```
+
+#### Group
+
+```kotlin
+interface Group : Contact, CoroutineScope {
+    override val id: Long
+    val owner: Member
+    val botPermission: MemberPermission
+
+    val members: ContactList<Member>
+    operator fun get(id: Long): Member
+    fun getOrNull(id: Long): Member?
+    operator fun contains(id: Long): Boolean
+
+    /* 对 var 的修改将会上传到服务器 */
+    var name: String
+    var announcement: String
+    var muteAll: Boolean
+    var confessTalk: Boolean
+    var allowMemberInvite: Boolean
+    var autoApprove: Boolean
+    var anonymousChat: Boolean
+    
+    suspend fun quit(): Boolean
+}
+```
+
+#### Member
+
+```kotlin
+interface Member : QQ, Contact {
+    @WeakRefProperty
+    val group: Group
+
+    val permission: MemberPermission
+    
+    /* 对 var 的修改将会上传到服务器 */
+    var groupCard: String
+    var specialTitle: String
+
+    suspend fun mute(durationSeconds: Int): Boolean
+    suspend fun unmute(): Boolean
+    suspend fun kick(message: String = ""): Boolean
+}
+```
+
+### 事件
+
+// TO BE CONTINUED

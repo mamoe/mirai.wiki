@@ -47,6 +47,7 @@ Http API 调用支持. 这是一个单向依赖 `mirai-core` 的模块, 可作�
 开发尚未完成.
 
 #### mirai-console
+
 - 仅 JVM 平台
 - 仅命令行
 - Jar 插件支持
