@@ -151,7 +151,7 @@ interface Member : QQ, Contact {
 
 **请直接阅读源码内的注解**
 
-事件监听: [subscribe.kt](https://github.com/mamoe/mirai/tree/master/mirai-core/src/commonMain/kotlin/net.mamoe.mirai/event/subscribe.kt)<!-- @IGNORE PREVIOUS: link -->
+事件监听: [subscribe.kt](https://github.com/mamoe/mirai/blob/master/mirai-core/src/commonMain/kotlin/net.mamoe.mirai/event/subscriber.kt)<!-- @IGNORE PREVIOUS: link -->
 
 消息监听 DSL: [subscribeMessages.kt](https://github.com/mamoe/mirai/tree/master/mirai-core/src/commonMain/kotlin/net.mamoe.mirai/event/subscribeMessages.kt)<!-- @IGNORE PREVIOUS: link -->
 
