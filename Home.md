@@ -18,7 +18,7 @@ Kotlin 多平台, 协议通用的 API 核心.
 **插件都应参考此模块**
 
 #### mirai-core-qqandroid
-Android QQ 客户端协议的实现. 版本 8.2.0 (2020 年).  
+Android QQ 客户端协议的实现. 版本 8.2.7 (2020 年 3 月).  
 正在持续开发中, 已支持功能列表: [Project](https://github.com/mamoe/mirai/projects/3)
 
 #### mirai-core-timpc
@@ -28,19 +28,24 @@ PC TIM 客户端协议的实现. 登录协议版本 1.0.3 (2016 年), 功能协�
 ### mirai-api-http
 
 HTTP API 框架. 让所有语言都能使用 Mirai.  
-[README](https://github.com/mamoe/mirai/tree/master/mirai-api-http)
-
-### mirai-japt
-
-Java 调用辅助模块. 解决 Kotlin 挂起, 内联, 扩展函数在 Java 难以调用的问题.
+[README](https://github.com/mamoe/mirai-api-http)
 
 ### mirai-console
 
-控制台插件框架. 加载 Kotlin/Java 插件, 并可选加载 `mirai-api-http` 模块以支持更多语言的插件.
+控制台插件框架. 加载 Kotlin/Java 插件, 额外提供符合 Java 设计习惯的 API, 并可选加载 `mirai-api-http` 模块以支持更多语言的插件.
 
 ## 核心架构
 
 快速了解核心架构.
+
+面向对象的 mirai 在结构上实际很简单. 
+在 `Kotlin`, mirai 提供了大量的扩展函数以让使用者能简单地主观猜测 API 而不需要 API 文档:
+```kotlin
+// 向监听到的消息回复: evnet.reply(...)
+// 引用一个消息: message.quote()
+// at 一个人: sender.at()
+// Xml 消息: XmlMessage(...)
+```
 
 ### Logger
 Mirai 维护多平台的日志系统.  
@@ -146,6 +151,9 @@ interface Member : QQ, Contact {
     suspend fun kick(message: String = ""): Boolean
 }
 ```
+
+### 消息
+mirai 支持多元素组成的消息: [Message](https://github.com/mamoe/mirai/blob/master/mirai-core/src/commonMain/kotlin/net.mamoe.mirai/message/data/Message.kt)
 
 ### 事件
 
