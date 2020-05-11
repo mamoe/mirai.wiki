@@ -1,7 +1,7 @@
 # Mirai
 欢迎来到 Mirai wiki!
 
-### 注意: 自 `0.39.0` 起, 此文档已过期
+### 注意: 自 `0.39.0` 起, 此文档已过期, 请查看新的文档: [mirai.md](https://github.com/mamoe/mirai/blob/master/docs/mirai.md)
 
 **Mirai 目前为快速流转（Moving fast）状态, 增量版本之间可能不具有兼容性，任何功能都可能在没有警告的情况下添加、删除或者更改。**
 
